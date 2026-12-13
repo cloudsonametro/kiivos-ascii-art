@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kiivos ascii art</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="back" href="index.html">&lt; back</a>
+<div class="stage" id="stage"></div>
+<script type="module">
+const clips={
+  mha:{src:'clips/mha-youre-next.mp4',crop:[55,0,514,288],
+    credit:"<b>My Hero Academia: You're Next</b> (2024) &middot; dir. Tensai Okamura &middot; animation: Studio BONES &middot; TOHO Animation &middot; original work by Kohei Horikoshi (Shueisha, Weekly Sh&#333;nen Jump). Fan-made ASCII tribute; all rights belong to their owners."},
+  rezero:{src:'clips/rezero.mp4',crop:[0,0,640,356],
+    credit:"<b>Re:ZERO -Starting Life in Another World-</b> &middot; animation: WHITE FOX &middot; original work by Tappei Nagatsuki (MF Bunko J, KADOKAWA), original character design by Shin'ichir&#333; &#332;tsuka. Fan-made ASCII tribute; all rights belong to their owners."},
+  mha2:{src:'clips/mha-ice-field.mp4',crop:[0,1,960,539],
+    credit:"<b>My Hero Academia</b> &middot; animation: Studio BONES &middot; TOHO Animation &middot; original work by Kohei Horikoshi (Shueisha, Weekly Sh&#333;nen Jump). Fan-made ASCII tribute; all rights belong to their owners."}
+};
+const pieces={grow:'./src/ascii-grow.js',mirror:'./src/ascii-mirror.js',fluid:'./src/ascii-fluid.js'};
+const p=new URLSearchParams(location.search).get('p')||'grow',host=document.getElementById('stage');
+if(clips[p])import('./src/ascii-video.js').then(m=>m.mount(host,clips[p]));
+else if(pieces[p]){document.title=p+' | kiivos ascii art';import(pieces[p]).then(m=>m.mount(host));}
+else location.replace('index.html');
+</script>
+</body>
+</html>
